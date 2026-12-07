@@ -414,6 +414,22 @@ Recommended screenshots include:
 - Render free-tier services may spin down after inactivity, causing delays on the first request.
 - The application is not intended for real-world clinical use or storage of actual patient medical information.
 
+## Application Screenshots
+
+### Login Page
+![MediCare Login](docs/loginpage.jpeg)
+
+### Patient Dashboard
+![Patient Dashboard](docs/PatientDashboard.jpeg)
+
+### Doctor Dashboard
+![Doctor Dashboard](docs/DocDashboard.jpeg)
+
+### Administrator Dashboard
+![Admin Dashboard](docs/AdminDashboard.jpeg)
+
+### Pharmacist Dashboard
+![Pharmacist Dashboard](docs/PharmaDashboard.jpeg)
 ## Author
 
 **Sujay M Mundaragi**
