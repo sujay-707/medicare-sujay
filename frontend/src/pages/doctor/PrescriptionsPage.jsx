@@ -25,7 +25,7 @@ import Table from "../../components/ui/Table";
 import Button from "../../components/ui/Button";
 import Input from "../../components/ui/Input";
 import Select from "../../components/ui/Select";
-import Textarea from "../../components/ui/Textarea";
+import Textarea from "../../components/ui/TextArea";
 import Modal from "../../components/ui/Modal";
 
 const emptyMedicine = {
