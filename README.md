@@ -1,10 +1,12 @@
 # MediCare – Smart Hospital & Pharmacy Management System
 
-**A Full-Stack Healthcare Management Platform**
+A Full-Stack Healthcare Management Platform
 
 MediCare is a role-based hospital and pharmacy management application designed to simplify healthcare operations by connecting patients, doctors, administrators, and pharmacists through a unified platform.
 
-The system provides appointment scheduling, patient management, prescription handling, medicine inventory management, pharmacy orders, laboratory services, and administrative dashboards.
+The application provides doctor discovery, appointment scheduling, prescription management, pharmacy inventory, medicine orders, laboratory services, and administrative dashboards.
+
+---
 
 ## Live Application
 
@@ -14,9 +16,9 @@ The system provides appointment scheduling, patient management, prescription han
 | Backend API | [MediCare Backend](https://medicare-sujay.onrender.com) |
 | API Health Check | [Check API Status](https://medicare-sujay.onrender.com/api/health) |
 | Database | Neon PostgreSQL |
+| Hosting | Render |
 
-**Deployment:** Render  
-**Database Hosting:** Neon
+---
 
 ## Technology Stack
 
@@ -48,25 +50,27 @@ The system provides appointment scheduling, patient management, prescription han
 - Render
 - Git and GitHub
 
+---
+
 ## Application Features
 
 ### 1. Patient Dashboard
 - Patient registration and authentication
-- Personal patient dashboard
+- Personal dashboard
 - Search and browse available doctors
 - Book and manage appointments
 - View prescriptions
-- Browse available medicines
+- Browse medicines
 - Place pharmacy orders
 - Access laboratory test services
 
 ### 2. Doctor Dashboard
 - Doctor-specific dashboard
 - View appointment schedules
-- Manage patient appointments
 - Access patient consultation information
+- Manage appointments
 - Complete consultations
-- Create and manage prescriptions
+- Create prescriptions
 - Manage laboratory requests
 
 ### 3. Administrator Dashboard
@@ -77,11 +81,13 @@ The system provides appointment scheduling, patient management, prescription han
 - Monitor system activities and statistics
 
 ### 4. Pharmacist Dashboard
-- Pharmacist dashboard
 - Manage medicine inventory
 - Monitor medicine stock availability
 - Process pharmacy orders
 - Track inventory operations
+- Monitor low-stock medicines
+
+---
 
 ## Project Structure
 
@@ -111,7 +117,11 @@ medicare-sujay/
 │   └── medicare_dump.sql
 │
 ├── docs/
-│   └── screenshots/
+│   ├── loginpage.jpeg
+│   ├── PatientDashboard.jpeg
+│   ├── DocDashboard.jpeg
+│   ├── AdminDashboard.jpeg
+│   └── PharmaDashboard.jpeg
 │
 ├── frontend/
 │   ├── public/
@@ -123,15 +133,17 @@ medicare-sujay/
 └── README.md
 ```
 
-## Getting Started
+---
+
+## Getting Started – 10-Minute Local Setup
 
 ### Prerequisites
 
 Install the following:
 
 - Node.js and npm
-- PostgreSQL client (`psql`), preferably version 18
 - Git
+- PostgreSQL client (`psql`), preferably version 18
 - A PostgreSQL database (Neon recommended)
 
 ### 1. Clone the Repository
@@ -146,7 +158,7 @@ cd medicare-sujay
 
 The repository includes a PostgreSQL database dump containing the database schema and fictional demonstration records.
 
-Create a PostgreSQL database and restore the dump:
+Create a separate, empty PostgreSQL database for local development and restore the dump:
 
 ```bash
 psql "YOUR_DIRECT_DATABASE_URL" -f database/medicare_dump.sql
@@ -155,6 +167,8 @@ psql "YOUR_DIRECT_DATABASE_URL" -f database/medicare_dump.sql
 Replace `YOUR_DIRECT_DATABASE_URL` with your own direct PostgreSQL connection URL.
 
 For Neon, use the direct (non-pooled) connection URL for the restore operation.
+
+**Important:** Restore into a separate empty database or Neon branch. Do not run this command against the live production database.
 
 ### 3. Backend Setup
 
@@ -172,6 +186,8 @@ npm install
 
 Create the environment file:
 
+**Windows PowerShell:**
+
 ```powershell
 Copy-Item .env.example .env
 ```
@@ -185,8 +201,6 @@ DIRECT_URL=your_direct_database_url
 JWT_SECRET=your_long_random_secret
 CLIENT_URL=http://localhost:5173
 ```
-
-**Environment variable details:**
 
 | Variable | Description |
 |---|---|
@@ -232,6 +246,8 @@ npm install
 
 Create the environment file:
 
+**Windows PowerShell:**
+
 ```powershell
 Copy-Item .env.example .env
 ```
@@ -252,13 +268,11 @@ Frontend runs at:
 
 `http://localhost:5173`
 
-## Demo Login Credentials
+---
 
-The following demonstration accounts have been verified.
+## Demo Login Accounts
 
-**Default password for all four accounts:**
-
-`MediCare@123`
+The following demonstration accounts are documented for evaluation.
 
 | User Role | Email |
 |---|---|
@@ -267,9 +281,11 @@ The following demonstration accounts have been verified.
 | Patient | kavya@medicare.in |
 | Pharmacist | pharma@medicare.in |
 
-Use these accounts to explore the respective role-based dashboards.
+**Demo passwords:** Shared privately with the evaluator through the submission email, in accordance with the assignment's confidentiality instructions.
 
-These are public demonstration credentials and must not be reused for personal or production accounts.
+These are demonstration accounts only. Do not reuse demonstration credentials for personal or production accounts.
+
+---
 
 ## API Routes
 
@@ -287,58 +303,73 @@ The backend exposes REST API endpoints under `/api`.
 | `/api/lab` | Laboratory services |
 | `/api/health` | Backend health check |
 
+---
+
 ## Database Information
 
-- **Database:** PostgreSQL
-- **Database hosting:** Neon
-- **ORM:** Prisma 7
-- **Database dump:** `database/medicare_dump.sql`
-- **Prisma schema:** `backend/prisma/schema.prisma`
-- **Seed script:** `backend/prisma/seed.js`
+| Item | Details |
+|---|---|
+| Database | PostgreSQL |
+| Database Hosting | Neon |
+| ORM | Prisma 7 |
+| Database Dump | `database/medicare_dump.sql` |
+| Prisma Schema | `backend/prisma/schema.prisma` |
+| Seed Script | `backend/prisma/seed.js` |
 
-To run the demonstration seed script:
+### Running the Seed Script
+
+From the backend directory:
 
 ```bash
-cd backend
 node prisma/seed.js
 ```
 
 The seed script creates additional demonstration records and uses `MediCare@123` for newly created accounts. Existing accounts are not assigned a new password by the script.
+
+### Database Restore Command
+
+```bash
+psql "YOUR_DIRECT_DATABASE_URL" -f database/medicare_dump.sql
+```
+
+Use a separate empty database for restoration and testing.
+
+---
 
 ## Deployment Architecture
 
 The application is deployed using Render and Neon.
 
 ```text
-             USERS
-               |
-               v
-       RENDER STATIC SITE
-          React + Vite
-               |
-               | HTTPS / REST API
-               v
-       RENDER WEB SERVICE
-        Node.js + Express
-               |
-               v
-        PRISMA ORM 7
-               |
-               v
+              USERS
+                |
+                v
+        RENDER STATIC SITE
+           React + Vite
+                |
+                | HTTPS / REST API
+                v
+        RENDER WEB SERVICE
+         Node.js + Express
+                |
+                v
+           PRISMA ORM 7
+                |
+                v
         NEON POSTGRESQL
 ```
 
 ### Production URLs
 
-**Frontend:**
+**Frontend**
 
 https://medicare-atsujay.onrender.com/login
 
-**Backend:**
+**Backend**
 
 https://medicare-sujay.onrender.com
 
-**Health Check:**
+**Health Check**
 
 https://medicare-sujay.onrender.com/api/health
 
@@ -346,16 +377,20 @@ https://medicare-sujay.onrender.com/api/health
 
 Backend:
 
-- `DATABASE_URL`
-- `DIRECT_URL`
-- `JWT_SECRET`
-- `CLIENT_URL`
+```env
+DATABASE_URL
+DIRECT_URL
+JWT_SECRET
+CLIENT_URL
+```
 
 Frontend:
 
-- `VITE_API_URL`
+```env
+VITE_API_URL
+```
 
-For the deployed frontend, configure:
+For the deployed frontend:
 
 ```env
 VITE_API_URL=https://medicare-sujay.onrender.com/api
@@ -365,46 +400,55 @@ The backend's `CLIENT_URL` must match the deployed frontend origin.
 
 Never commit actual `.env` files, database passwords, or private authentication secrets.
 
+---
+
 ## Production Build
 
-Build the frontend:
+### Build the Frontend
 
 ```bash
 cd frontend
 npm run build
 ```
 
-Preview the production build:
+### Preview the Production Build
 
 ```bash
 npm run preview
 ```
 
-Start the backend:
+### Start the Backend
 
 ```bash
 cd backend
 npm start
 ```
 
-## Screenshots
+---
 
-Application screenshots will be maintained in:
+## Application Screenshots
 
-`docs/screenshots/`
+### Login Page
 
-Recommended screenshots include:
+![MediCare Login](docs/loginpage.jpeg)
 
-- Login and registration
-- Patient dashboard
-- Doctor dashboard
-- Administrator dashboard
-- Pharmacist dashboard
-- Appointment booking
-- Prescription management
-- Medicine inventory
-- Pharmacy orders
-- Laboratory services
+### Patient Dashboard
+
+![Patient Dashboard](docs/PatientDashboard.jpeg)
+
+### Doctor Dashboard
+
+![Doctor Dashboard](docs/DocDashboard.jpeg)
+
+### Administrator Dashboard
+
+![Admin Dashboard](docs/AdminDashboard.jpeg)
+
+### Pharmacist Dashboard
+
+![Pharmacist Dashboard](docs/PharmaDashboard.jpeg)
+
+---
 
 ## Limitations and Notes
 
@@ -413,23 +457,10 @@ Recommended screenshots include:
 - A PostgreSQL database and valid environment configuration are required.
 - Render free-tier services may spin down after inactivity, causing delays on the first request.
 - The application is not intended for real-world clinical use or storage of actual patient medical information.
+- Real payment processing, SMS notifications, and email notifications are outside the scope of this demonstration project.
 
-## Application Screenshots
+---
 
-### Login Page
-![MediCare Login](docs/loginpage.jpeg)
-
-### Patient Dashboard
-![Patient Dashboard](docs/PatientDashboard.jpeg)
-
-### Doctor Dashboard
-![Doctor Dashboard](docs/DocDashboard.jpeg)
-
-### Administrator Dashboard
-![Admin Dashboard](docs/AdminDashboard.jpeg)
-
-### Pharmacist Dashboard
-![Pharmacist Dashboard](docs/PharmaDashboard.jpeg)
 ## Author
 
 **Sujay M Mundaragi**
@@ -441,4 +472,4 @@ Recommended screenshots include:
 
 **MediCare – Smart Hospital & Pharmacy Management System**
 
-*Built with React, Node.js, Express, Prisma, and PostgreSQL.*
+Built with React, Node.js, Express, Prisma, and PostgreSQL.
