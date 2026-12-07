@@ -1,0 +1,142 @@
+
+@import "tailwindcss";
+
+/* =========================================
+   MEDICARE DESIGN SYSTEM
+   ========================================= */
+
+@theme {
+  /* Brand colors */
+  --color-primary-50: #effcf8;
+  --color-primary-100: #d7f7ec;
+  --color-primary-200: #b2eedb;
+  --color-primary-300: #7ce0c4;
+  --color-primary-400: #43c9a5;
+  --color-primary-500: #20ad89;
+  --color-primary-600: #168b70;
+  --color-primary-700: #16705c;
+  --color-primary-800: #15594b;
+  --color-primary-900: #144a3f;
+
+  /* Neutral colors */
+  --color-surface: #ffffff;
+  --color-background: #f6f9fc;
+  --color-border: #e5edf0;
+  --color-muted: #64748b;
+  --color-heading: #172b3a;
+
+  /* Status colors */
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
+  --color-info: #2563eb;
+
+  /* Typography */
+  --font-sans: "Inter", "Segoe UI", sans-serif;
+}
+
+/* =========================================
+   GLOBAL STYLES
+   ========================================= */
+
+:root {
+  font-family: "Inter", "Segoe UI", sans-serif;
+  color: #172b3a;
+  background: #f6f9fc;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* =========================================
+   SCROLLBAR
+   ========================================= */
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* =========================================
+   REUSABLE DESIGN UTILITIES
+   ========================================= */
+
+.page-container {
+  width: 100%;
+  max-width: 1600px;
+  margin-inline: auto;
+  padding: 24px;
+}
+
+.dashboard-card {
+  background: #ffffff;
+  border: 1px solid #e5edf0;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgb(15 23 42 / 3%);
+}
+
+.section-title {
+  color: #172b3a;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.muted-text {
+  color: #64748b;
+}
+
+@media (max-width: 640px) {
+  .page-container {
+    padding: 16px;
+  }
+}
